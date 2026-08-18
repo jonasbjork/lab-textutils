@@ -29,3 +29,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+    
+      - name: Build Docker image
+        run: docker build -t lab-textutils .
+
+      - name: Run tests with coverage inside container
+        run: docker run --rm lab-textutils
